@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Birthday Wishes ❤️</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    background: #000;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background: #000;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+.title {
+    position: fixed;
+    top: 7vh;
+    left: 0;
+    width: 100%;
+    padding: 0 20px;
+    text-align: center;
+    font-size: clamp(24px, 4vw, 52px);
+    font-weight: 500;
+    z-index: 5;
+    animation: fadeIn 2s ease;
+    pointer-events: none;
+}
+
+.title span {
+    display: inline-block;
+    animation: beat 1.2s infinite;
+}
+
+#canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.message {
+    position: relative;
+    z-index: 4;
+    width: min(520px, 84%);
+    margin-left: 8%;
+    margin-top: 46vh;
+    padding-bottom: 15vh;
+    font-size: clamp(14px, 1.35vw, 20px);
+    line-height: 1.8;
+    white-space: normal;
+    animation: slideIn 2.5s ease;
+}
+
+.message .name {
+    font-size: 1.35em;
+    font-weight: bold;
+    margin-bottom: 14px;
+}
+
+.message strong {
+    font-size: 1.05em;
+}
+
+.hint {
+    position: fixed;
+    bottom: 5%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+    color: #aaa;
+    font-size: 13px;
+    opacity: .8;
+    pointer-events: none;
+}
+
+
+/* ============================= */
+/*          MUSIC BUTTON         */
+/* ============================= */
+
+#musicBtn {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 10;
+
+    border: 1px solid #777;
+
+    background: rgba(255,255,255,.08);
+
+    color: white;
+
+    border-radius: 50px;
+
+    padding: 10px 16px;
+
+    cursor: pointer;
+
+    font-size: 14px;
+
+    transition: .3s ease;
+}
+
+#musicBtn:hover {
+    background: rgba(255,255,255,.18);
+
+    transform: scale(1.05);
+}
+
+
+/* ============================= */
+/*           ANIMATIONS          */
+/* ============================= */
+
+@keyframes beat {
+
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.18);
+    }
+
+}
+
+@keyframes fadeIn {
+
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+@keyframes slideIn {
+
+    from {
+        opacity: 0;
+        transform: translateX(-40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+}
+
+
+@media (max-width: 700px) {
+
+    .title {
+
+        top: 5vh;
+
+        font-size: clamp(22px, 7vw, 34px);
+
+        padding: 0 12px;
+
+    }
+
+
+    .message {
+
+        width: 88%;
+
+        margin-left: 6%;
+
+        margin-top: 63vh;
+
+        padding-bottom: 18vh;
+
+        text-align: center;
+
+        font-size: 16px;
+
+        line-height: 1.75;
+
+    }
+
+
+    .message .name {
+
+        margin-bottom: 12px;
+
+    }
+
+
+    .hint {
+
+        display: none;
+
+    }
+
+
+    #musicBtn {
+
+        right: 14px;
+
+        bottom: 14px;
+
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<div class="title">
+
+    :) It's My Special Person
+
+    <span>❤️ </span>
+
+    Birthday
+
+    <span>💕 </span>
+
+</div>
+
+
+<canvas id="canvas"></canvas>
+
+
+<div class="message">
+
+    <div class="name">
+
+        Hey Mardhal Garu! 💗
+
+    </div>
+
+    Happy Birthday! 🎂
+
+    <br>
+
+    May God bless you 🌸
+
+    <br>
+
+    And give you many happiness.
+
+    <br>
+
+    Just saying... you're pretty awesome 💕
+
+    <br>
+
+    Sending good vibes and maybe a wink 😉
+
+    <br>
+
+    I hope you always have a reason to smile,
+
+    strength whenever things get difficult 😉
+
+    <br>
+
+    Please always take care of yourself,
+
+    keep believing in yourself,
+
+    and never forget how precious you are. 💗
+
+    <br>
+
+    No matter what happens,
+
+    I’ll always care about you,
+
+    support you and be with you. ❤️
+
+    <br>
+
+    I hope this birthday brings you everything
+
+    your heart wishes for.
+
+    <br>
+
+    Stay happy, stay safe,
+
+    and keep that beautiful smile always. ✨
+
+    <br>
+
+    <br>
+
+    <strong>
+
+        Happy Birthday once again, Mardhal Garu! ❤️🎉
+
+    </strong>
+
+</div>
+
+
+
+<!-- ============================= -->
+<!--             MUSIC              -->
+<!-- ============================= -->
+
+<audio id="birthdaySong" loop>
+
+    <source src="24 Love Bgm.mp3" type="audio/mpeg">
+
+    Your browser does not support audio.
+
+</audio>
+
+
+<!-- ============================= -->
+<!--          MUSIC BUTTON         -->
+<!-- ============================= -->
+
+<button id="musicBtn">
+
+    ♪ Music
+
+</button>
+
+
+<script>
+
+
+/* ============================= */
+/*          CANVAS SETUP          */
+/* ============================= */
+
+const canvas =
+    document.getElementById("canvas");
+
+const ctx =
+    canvas.getContext("2d");
+
+
+let hearts = [];
+
+let smallHearts = [];
+
+
+function resize() {
+
+    const dpr =
+        window.devicePixelRatio || 1;
+
+    canvas.width =
+        window.innerWidth * dpr;
+
+    canvas.height =
+        window.innerHeight * dpr;
+
+    canvas.style.width =
+        window.innerWidth + "px";
+
+    canvas.style.height =
+        window.innerHeight + "px";
+
+    ctx.setTransform(
+        dpr,
+        0,
+        0,
+        dpr,
+        0,
+        0
+    );
+
+    createTree();
+
+}
+
+
+window.addEventListener(
+    "resize",
+    resize
+);
+
+
+/* ============================= */
+/*          HEART SHAPE           */
+/* ============================= */
+
+function heartPath(
+    ctx,
+    x,
+    y,
+    size
+) {
+
+    ctx.beginPath();
+
+    ctx.moveTo(
+        x,
+        y + size * 0.3
+    );
+
+    ctx.bezierCurveTo(
+        x - size * 0.65,
+        y - size * 0.15,
+
+        x - size * 0.55,
+        y - size * 0.7,
+
+        x,
+        y - size * 0.25
+    );
+
+    ctx.bezierCurveTo(
+        x + size * 0.55,
+        y - size * 0.7,
+
+        x + size * 0.65,
+        y - size * 0.15,
+
+        x,
+        y + size * 0.3
+    );
+
+    ctx.closePath();
+
+}
+
+
+/* ============================= */
+/*          CREATE TREE           */
+/* ============================= */
+
+function createTree() {
+
+    hearts = [];
+
+    const cx =
+        window.innerWidth * 0.68;
+
+    const cy =
+        window.innerHeight * 0.49;
+
+    const count =
+        Math.min(
+            650,
+            Math.max(
+                260,
+                Math.floor(
+                    window.innerWidth * 0.65
+                )
+            )
+        );
+
+
+    for (
+        let i = 0;
+        i < count;
+        i++
+    ) {
+
+        let x, y;
+
+        do {
+
+            x =
+                Math.random() * 2.5 - 1.25;
+
+            y =
+                Math.random() * 2.1 - 1.05;
+
+            const yy = -y;
+
+            const inside =
+                Math.pow(
+                    x * x + yy * yy - 1,
+                    3
+                )
+                -
+                x * x *
+                Math.pow(
+                    yy,
+                    3
+                )
+                <= 0;
+
+            if (inside) break;
+
+        } while (true);
+
+
+        const scale =
+            Math.min(
+                window.innerWidth,
+                window.innerHeight
+            ) * 0.20;
+
+
+        hearts.push({
+
+            x:
+                cx + x * scale,
+
+            y:
+                cy + y * scale,
+
+            size:
+                5 + Math.random() * 9,
+
+            color:
+                [
+                    "#ff4f9a",
+                    "#ff78b8",
+                    "#ff2d55",
+                    "#ffd1e6",
+                    "#ff9f43",
+                    "#fff08a"
+                ][
+                    Math.floor(
+                        Math.random() * 6
+                    )
+                ],
+
+            phase:
+                Math.random() *
+                Math.PI *
+                2
+
+        });
+
+    }
+
+
+    for (
+        let i = 0;
+        i < 70;
+        i++
+    ) {
+
+        hearts.push({
+
+            x:
+                cx +
+                (Math.random() - 0.5) *
+                190,
+
+            y:
+                cy +
+                100 +
+                Math.random() * 80,
+
+            size:
+                5 +
+                Math.random() * 7,
+
+            color:
+                [
+                    "#ff4f9a",
+                    "#ff2d55",
+                    "#ffd1e6",
+                    "#ff9f43"
+                ][
+                    Math.floor(
+                        Math.random() * 4
+                    )
+                ],
+
+            phase:
+                Math.random() *
+                Math.PI *
+                2
+
+        });
+
+    }
+
+}
+
+
+/* ============================= */
+/*          DRAW HEART            */
+/* ============================= */
+
+function drawHeart(
+    h,
+    time
+) {
+
+    const pulse =
+        1 +
+        Math.sin(
+            time * 0.002 +
+            h.phase
+        ) * 0.10;
+
+    const size =
+        h.size * pulse;
+
+    ctx.save();
+
+    ctx.translate(
+        h.x,
+        h.y
+    );
+
+    heartPath(
+        ctx,
+        0,
+        0,
+        size
+    );
+
+    ctx.fillStyle =
+        h.color;
+
+    ctx.globalAlpha =
+        0.9;
+
+    ctx.fill();
+
+    ctx.restore();
+
+}
+
+
+/* ============================= */
+/*           DRAW TREE            */
+/* ============================= */
+
+function drawTree(time) {
+
+    const cx =
+        window.innerWidth * 0.68;
+
+    const ground =
+        window.innerHeight * 0.72;
+
+
+    ctx.beginPath();
+
+    ctx.moveTo(
+        0,
+        ground
+    );
+
+    ctx.lineTo(
+        window.innerWidth,
+        ground
+    );
+
+    ctx.strokeStyle =
+        "rgba(255,255,255,.85)";
+
+    ctx.lineWidth = 2;
+
+    ctx.stroke();
+
+
+    ctx.beginPath();
+
+    ctx.moveTo(
+        cx - 16,
+        ground
+    );
+
+    ctx.lineTo(
+        cx - 7,
+        window.innerHeight * 0.55
+    );
+
+    ctx.lineTo(
+        cx - 35,
+        window.innerHeight * 0.45
+    );
+
+
+    ctx.moveTo(
+        cx + 16,
+        ground
+    );
+
+    ctx.lineTo(
+        cx + 7,
+        window.innerHeight * 0.55
+    );
+
+    ctx.lineTo(
+        cx + 35,
+        window.innerHeight * 0.45
+    );
+
+    ctx.closePath();
+
+
+    ctx.fillStyle =
+        "#f3a0b7";
+
+    ctx.fill();
+
+
+    ctx.strokeStyle =
+        "#f3a0b7";
+
+    ctx.lineWidth = 7;
+
+    ctx.lineCap =
+        "round";
+
+
+    ctx.beginPath();
+
+
+    ctx.moveTo(
+        cx,
+        window.innerHeight * 0.59
+    );
+
+    ctx.lineTo(
+        cx - 75,
+        window.innerHeight * 0.48
+    );
+
+
+    ctx.moveTo(
+        cx,
+        window.innerHeight * 0.59
+    );
+
+    ctx.lineTo(
+        cx + 75,
+        window.innerHeight * 0.48
+    );
+
+
+    ctx.moveTo(
+        cx,
+        window.innerHeight * 0.52
+    );
+
+    ctx.lineTo(
+        cx - 105,
+        window.innerHeight * 0.40
+    );
+
+
+    ctx.moveTo(
+        cx,
+        window.innerHeight * 0.52
+    );
+
+    ctx.lineTo(
+        cx + 105,
+        window.innerHeight * 0.40
+    );
+
+
+    ctx.stroke();
+
+
+    hearts.forEach(
+        h =>
+        drawHeart(
+            h,
+            time
+        )
+    );
+
+}
+
+
+/* ============================= */
+/*        FLOATING HEARTS         */
+/* ============================= */
+
+function floatingHearts(time) {
+
+    if (
+        Math.random() < 0.12
+    ) {
+
+        smallHearts.push({
+
+            x:
+                Math.random() *
+                window.innerWidth,
+
+            y:
+                window.innerHeight +
+                20,
+
+            size:
+                5 +
+                Math.random() * 8,
+
+            speed:
+                0.3 +
+                Math.random() * 0.8,
+
+            life: 0,
+
+            color:
+                [
+                    "#ff4f9a",
+                    "#ff2d55",
+                    "#ffd1e6"
+                ][
+                    Math.floor(
+                        Math.random() * 3
+                    )
+                ]
+
+        });
+
+    }
+
+
+    smallHearts.forEach(
+        h => {
+
+            h.y -=
+                h.speed;
+
+            h.life +=
+                0.01;
+
+            h.x +=
+                Math.sin(
+                    h.life * 3
+                ) * 0.3;
+
+
+            ctx.globalAlpha =
+                Math.max(
+                    0,
+                    1 - h.life / 10
+                );
+
+
+            heartPath(
+                ctx,
+                h.x,
+                h.y,
+                h.size
+            );
+
+
+            ctx.fillStyle =
+                h.color;
+
+            ctx.fill();
+
+        }
+    );
+
+
+    ctx.globalAlpha = 1;
+
+
+    smallHearts =
+        smallHearts.filter(
+            h =>
+            h.life < 10
+        );
+
+}
+
+
+/* ============================= */
+/*            ANIMATE             */
+/* ============================= */
+
+function animate(time) {
+
+    ctx.clearRect(
+        0,
+        0,
+        window.innerWidth,
+        window.innerHeight
+    );
+
+
+    drawTree(time);
+
+    floatingHearts(time);
+
+
+    requestAnimationFrame(
+        animate
+    );
+
+}
+
+
+/* ============================= */
+/*          MUSIC SYSTEM          */
+/* ============================= */
+
+const musicBtn =
+    document.getElementById("musicBtn");
+
+const birthdaySong =
+    document.getElementById("birthdaySong");
+
+
+let musicPlaying = false;
+
+
+musicBtn.addEventListener(
+    "click",
+    async () => {
+
+        if (!musicPlaying) {
+
+            try {
+
+                await birthdaySong.play();
+
+                musicPlaying = true;
+
+                musicBtn.innerHTML =
+                    "⏸ Pause";
+
+            }
+
+            catch (error) {
+
+                console.log(
+                    "Music could not play:",
+                    error
+                );
+
+                alert(
+                    "Please make sure birthday-song.mp3 is in the same folder as this HTML file."
+                );
+
+            }
+
+        }
+
+        else {
+
+            birthdaySong.pause();
+
+            musicPlaying = false;
+
+            musicBtn.innerHTML =
+                "♪ Music";
+
+        }
+
+    }
+);
+
+
+/* ============================= */
+/*             START              */
+/* ============================= */
+
+resize();
+
+requestAnimationFrame(
+    animate
+);
+
+</script>
+
+</body>
+</html>
